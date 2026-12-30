@@ -305,6 +305,78 @@ function duck(k) {
   k.brick(1, 4, -1, 2, 1, y).brick(1, 4, 4, 2, 1, y)
 }
 
+// ───────────────────────────── Fighter jet ─────────────────────────────
+// Nose towards +x, flying on a clear stand.
+function jet(k) {
+  const skin = 'lightGray', dark = 'darkGray'
+  const Y = 10 // underside of the fuselage
+
+  k.plate(6, 0, -1, 4, 4, 'black')
+  for (const y of [1, 4, 7]) k.brick(7, y, 0, 2, 2, 'trClear')
+
+  // Belly, and the mid wing panels that hang one plate below the main wing.
+  k.plate(1, Y, 0, 6, 2, skin).plate(7, Y, 0, 6, 2, skin)
+  k.plate(3, Y, 2, 6, 4, skin).plate(3, Y, -4, 6, 4, skin)
+
+  // Main wing, wing tips, tailplane and the rest of the fuselage floor.
+  k.plate(3, Y + 1, -2, 8, 6, skin)
+  k.plate(3, Y + 1, 4, 4, 4, skin).plate(3, Y + 1, -6, 4, 4, skin)
+  k.plate(0, Y + 1, -3, 2, 8, skin).plate(2, Y + 1, 0, 1, 2, skin)
+  k.plate(11, Y + 1, 0, 6, 2, skin)
+  k.tile(3, Y + 2, 7, 4, 1, 'red').tile(3, Y + 2, -6, 4, 1, 'red')
+  k.tile(5, Y + 2, 2, 2, 2, 'blue').tile(5, Y + 2, -2, 2, 2, 'blue')
+
+  // Fuselage: afterburner, body, intakes and a long nose.
+  k.brick(0, Y + 2, 0, 1, 2, 'trYellow').brick(1, Y + 2, 0, 1, 2, dark)
+  k.brick(2, Y + 2, 0, 4, 2, skin).brick(6, Y + 2, 0, 4, 2, skin).brick(10, Y + 2, 0, 3, 2, skin)
+  k.brick(9, Y + 2, -1, 2, 1, dark).brick(9, Y + 2, 2, 2, 1, dark)
+  k.slope(13, Y + 2, 0, 4, 2, dark, 'e')
+
+  // Spine and canopy.
+  k.slope(7, Y + 5, 0, 2, 2, skin, 'w')
+  k.brick(9, Y + 5, 0, 2, 2, 'trBlue').slope(11, Y + 5, 0, 2, 2, 'trBlue', 'e')
+
+  // Twin swept tail fins.
+  k.plate(0, Y + 5, -1, 4, 4, skin)
+  for (const z of [-1, 2]) {
+    k.slope(0, Y + 6, z, 3, 1, dark, 'e')
+    k.slope(0, Y + 9, z, 1, 1, 'red', 'e')
+  }
+}
+
+// ───────────────────────────── Moon rover ─────────────────────────────
+// Six wheels, a solar panel on a mast, a camera mast and an antenna.
+function rover(k) {
+  const body = 'yellow', frame = 'darkGray', trim = 'lightGray', gold = 'white'
+  k.plate(0, 2, 0, 8, 4, frame)
+
+  k.brick(0, 3, 0, 1, 4, trim)
+  k.brick(1, 3, 0, 2, 4, body).brick(3, 3, 0, 4, 2, body).brick(3, 3, 2, 4, 2, body)
+  k.brick(7, 3, 0, 1, 1, 'trYellow').brick(7, 3, 1, 1, 2, trim).brick(7, 3, 3, 1, 1, 'trYellow')
+  k.plate(0, 6, -1, 8, 6, trim)
+
+  // On deck: power unit, panel mast and a gold hatch.
+  k.brick(0, 7, 1, 1, 2, gold)
+  k.brick(2, 7, 1, 2, 2, trim)
+  k.tile(4, 7, 0, 2, 2, gold)
+  k.tile(1, 10, -3, 4, 5, 'darkBlue').tile(1, 10, 2, 4, 5, 'darkBlue')
+
+  // Camera mast at the front, antenna beside it.
+  k.round(6, 7, 1, trim).round(6, 10, 1, trim)
+  k.plate(6, 13, 1, 1, 2, frame)
+  k.brick(6, 14, 1, 1, 2, 'black')
+  k.dot(6, 17, 1, 'trBlue').dot(6, 17, 2, 'trBlue')
+  k.round(5, 7, 3, trim).round(5, 10, 3, trim).dot(5, 13, 3, 'trRed')
+
+  // Moonscape: rocks and a couple of crystals to find.
+  k.round(9, 0, -3, frame, 2)
+  k.slope(-3, 0, 4, 2, 2, frame, 'w')
+  k.dot(9, 0, 4, 'trGreen').dot(10, 0, 5, 'trGreen').dot(10, 1, 5, 'trGreen')
+
+  k.phase(1)
+  for (const x of [0, 3, 6]) k.wheel(x, 0, -1, 'z').wheel(x, 0, 4, 'z')
+}
+
 const DEFS = [
   { id: 'cottage', name: 'Cottage', base: { color: 'green', studs: true }, build: cottage },
   { id: 'rocket', name: 'Rocket', base: { color: 'lightGray', studs: true }, build: rocket },
@@ -312,6 +384,8 @@ const DEFS = [
   { id: 'robot', name: 'Robot', base: { color: 'white', studs: true }, build: robot },
   { id: 'castle', name: 'Castle', base: { color: 'green', studs: true }, build: castle },
   { id: 'duck', name: 'Duck', base: { color: 'azure', studs: true }, build: duck },
+  { id: 'jet', name: 'Fighter jet', base: { color: 'azure', studs: true }, build: jet },
+  { id: 'rover', name: 'Moon rover', base: { color: 'lightGray', studs: true }, build: rover },
 ]
 
 function finalize(def) {
