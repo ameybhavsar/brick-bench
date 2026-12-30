@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Brick Bench</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='11' width='26' height='17' rx='3' fill='%23c91a09'/><rect x='7' y='5' width='7' height='7' rx='2' fill='%23c91a09'/><rect x='18' y='5' width='7' height='7' rx='2' fill='%23c91a09'/></svg>" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="rail">
+        <header class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <h1>Brick Bench</h1>
+        </header>
+        <p class="lede">Pick a set and watch it go together, or build your own.</p>
+        <ul id="sets" aria-label="Sets"></ul>
+      </aside>
+
+      <main id="stage">
+        <canvas id="view" aria-label="3D view of the model"></canvas>
+
+        <section id="step" aria-label="Current step">
+          <div class="step-count">
+            <span class="step-word">Step</span>
+            <b id="stepN">0</b>
+            <span id="stepOf">of 0</span>
+          </div>
+          <div class="step-part">
+            <i class="sw" id="stepSw"></i>
+            <span id="stepPart">Ready to build</span>
+          </div>
+        </section>
+
+        <div id="viewopts">
+          <label class="slider">
+            <span>Explode</span>
+            <input id="explode" type="range" min="0" max="1" step="0.01" value="0" />
+          </label>
+          <button id="spin" class="toggle" type="button" aria-pressed="true">Spin</button>
+          <button id="sound" class="toggle" type="button" aria-pressed="true">Sound</button>
+        </div>
+
+        <p id="hint"></p>
+
+        <div id="transport">
+          <button id="apart" class="btn" type="button">Take apart</button>
+          <button id="back" class="btn icon" type="button" aria-label="Back one brick">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 4 6 10l7 6z" /></svg>
+          </button>
+          <button id="play" class="btn primary" type="button">Build</button>
+          <button id="fwd" class="btn icon" type="button" aria-label="Forward one brick">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 7 6-7 6z" /></svg>
+          </button>
+          <input id="scrub" type="range" min="0" max="0" step="1" value="0" aria-label="Build progress" />
+          <div id="speed" class="seg" role="radiogroup" aria-label="Speed">
+            <button type="button" role="radio" data-v="0.5" aria-checked="false">½×</button>
+            <button type="button" role="radio" data-v="1" aria-checked="true">1×</button>
+            <button type="button" role="radio" data-v="2" aria-checked="false">2×</button>
+            <button type="button" role="radio" data-v="4" aria-checked="false">4×</button>
+          </div>
+          <button id="loop" class="toggle" type="button" aria-pressed="false">Loop</button>
+        </div>
+      </main>
+
+      <aside id="tray">
+        <section id="partsPanel">
+          <header class="tray-head">
+            <h2>Parts</h2>
+            <span id="partsTotal"></span>
+          </header>
+          <ul id="inventory"></ul>
+          <button id="remix" class="btn wide" type="button">Remix in My build</button>
+        </section>
+
+        <section id="benchPanel" hidden>
+          <header class="tray-head">
+            <h2>Workbench</h2>
+            <span id="benchTotal"></span>
+          </header>
+          <div id="tools" class="seg two" role="radiogroup" aria-label="Tool">
+            <button type="button" role="radio" data-v="place" aria-checked="true">Place</button>
+            <button type="button" role="radio" data-v="erase" aria-checked="false">Erase</button>
+          </div>
+          <div id="palette"></div>
+          <h3>Colour</h3>
+          <div id="colors" role="radiogroup" aria-label="Colour"></div>
+          <div class="bench-actions">
+            <button id="rotate" class="btn" type="button">Rotate <kbd>R</kbd></button>
+            <button id="undo" class="btn" type="button">Undo</button>
+            <button id="clear" class="btn" type="button">Clear all</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
