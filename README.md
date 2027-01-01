@@ -5,6 +5,8 @@ A 3D brick builder in the browser, made with three.js.
 Pick a set and watch it go together brick by brick, or build your own on an
 empty plate.
 
+Live: https://ameybhavsar.github.io/brick-bench/
+
 ## What it does
 
 - Eight ready-made sets: cottage, rocket, race car, robot, castle, duck,
